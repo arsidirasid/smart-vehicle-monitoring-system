@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alerts</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #0b0f1a; color: #f1f5f9; }
+    nav { height: 54px; display: flex; gap: 8px; align-items: center; padding: 8px 12px; background: #111827; border-bottom: 1px solid #334155; overflow-x: auto; }
+    nav a { color: #cbd5e1; text-decoration: none; padding: 8px 10px; border-radius: 8px; white-space: nowrap; }
+    nav a.active, nav a:hover { color: white; background: #2563eb; }
+    iframe { display: block; width: 100%; height: calc(100vh - 54px); border: 0; background: #0b0f1a; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="live-monitor.html">Live Monitor</a>
+    <a class="active" href="alerts.html">Alerts</a>
+    <a href="trips.html">Trips</a>
+    <a href="drivers.html">Drivers</a>
+    <a href="vehicles.html">Vehicles</a>
+    <a href="analytics.html">Analytics</a>
+    <a href="settings.html">Settings</a>
+  </nav>
+  <iframe id="app" src="Vehicle.html.html" title="Alerts"></iframe>
+  <script>
+    sessionStorage.setItem('svm_user', 'admin');
+    const app = document.getElementById('app');
+    app.addEventListener('load', () => {
+      const doc = app.contentDocument;
+      if (!doc) return;
+      const style = doc.createElement('style');
+      style.textContent = 'body{padding:0!important}.header,.stats-summary,.tabs{display:none!important}.dashboard{width:100%!important;padding:16px!important}.dashboard:not(.visible){display:block!important}.tab-panel{display:none!important}.tab-panel.active{display:block!important}';
+      doc.head.appendChild(style);
+      const button = doc.querySelector('[data-tab="alerts"]');
+      if (button) button.click();
+    });
+  </script>
+</body>
+</html>
